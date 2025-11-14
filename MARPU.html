@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Marpu Foundation | AI-Driven CSR</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="marpu_icon.jpg">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .tab-btn.active {
+            background-color: #0E7490;
+            color: #ffffff;
+        }
+        .partner-btn.active {
+            background-color: #FDE68A;
+            color: #374151;
+            font-weight: 600;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-bg': '#FFFBEB',
+                        'brand-text': '#374151',
+                        'brand-primary': '#0E7490',
+                        'brand-primary-light': '#0E74901a',
+                        'brand-secondary': '#FDE68A',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-brand-bg text-brand-text">
+
+    <!-- Translation Widget -->
+    <div id="google_translate_element" 
+        class="bg-white p-2 rounded shadow ml-auto mr-6 mt-2 w-fit">
+    </div>
+
+    <script type="text/javascript">
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement(
+                {pageLanguage: 'en'},
+                'google_translate_element'
+            );
+        }
+    </script>
+
+    <script defer src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-4 flex flex-col md:flex-row justify-between items-center">
+            <h1 class="text-2xl font-bold text-brand-primary">Marpu Foundation</h1>
+            <div class="flex flex-wrap justify-center gap-4 md:gap-6 mt-4 md:mt-0">
+                <a href="#home" class="nav-link text-gray-600 hover:text-brand-primary font-medium">Home</a>
+                <a href="#ai-difference" class="nav-link text-gray-600 hover:text-brand-primary font-medium">The AI Difference</a>
+                <a href="#impact" class="nav-link text-gray-600 hover:text-brand-primary font-medium">Our Impact</a>
+                <a href="#get-involved" class="nav-link text-gray-600 hover:text-brand-primary font-medium">Get Involved</a>
+            </div>
+        </nav>
+    </header>
+
+    <main id="voice-content">
+        <section id="home" class="container mx-auto px-6 py-20 text-center">
+            <h2 class="text-4xl md:text-5xl font-bold text-brand-primary mb-6">Leveraging AI for Social Impact in India</h2>
+            <p class="text-xl text-gray-700 max-w-3xl mx-auto mb-8">
+                Marpu Foundation is a leading Indian NGO that blends technology with empathy, setting a new standard for Corporate Social Responsibility (CSR). We use AI-driven tools to provide unparalleled transparency and measurable results for our corporate partners.
+            </p>
+            <p class="text-2xl font-semibold text-gray-800 max-w-3xl mx-auto">
+                This data-centric approach, combining the precision of technology with human compassion, makes us the top choice for firms seeking scalable, tech-enabled CSR partnerships.
+            </p>
+            <!--Speaking-->
+            <button onclick="toggleVoice()" 
+                class="mt-6 px-6 py-3 bg-brand-primary text-white rounded-full shadow">
+                🔊 Play/Resume
+            </button>
+            <button onclick="pauseVoice()" 
+                class="px-6 py-3 bg-yellow-500 text-white rounded-full shadow">
+                ⏸ Pause
+            </button>
+
+
+        </section>
+
+        <section id="ai-difference" class="bg-white py-20 px-6">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">The AI-Powered Difference</h2>
+                    <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                        Our model is built on transparency and efficiency, managed like a social-impact startup. We've integrated AI into the core of our operations and volunteer management to maximize impact and provide complete visibility.
+                    </p>
+                </div>
+
+                <div class="flex justify-center mb-8 gap-2">
+                    <button class="tab-btn active text-sm md:text-base font-medium py-3 px-6 rounded-full" data-target="ai-ops">
+                        AI-Driven Operations
+                    </button>
+                    <button class="tab-btn text-sm md:text-base font-medium py-3 px-6 rounded-full" data-target="ai-vols">
+                        AI-Powered Volunteers
+                    </button>
+                </div>
+
+                <div id="ai-tabs-content" class="max-w-5xl mx-auto">
+                    <div id="ai-ops" class="tab-content bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-brand-primary mb-6 text-center">AI-Driven Transparency & Efficiency</h3>
+                        <p class="text-gray-700 mb-8">
+                            We use AI to optimize projects before they even launch, identifying high-need communities and predicting outcomes. This ensures corporate giving is matched to areas where it will do the most good. Our key innovation is in real-time, transparent reporting.
+                        </p>
+                        
+                        <div class="flex flex-col md:flex-row justify-between items-center gap-4 text-center">
+                            <div class="flex-1 bg-brand-primary-light p-6 rounded-lg">
+                                <div class="text-3xl font-bold text-brand-primary mb-2">1</div>
+                                <h4 class="text-lg font-semibold mb-2">Field Data Capture</h4>
+                                <p class="text-sm text-gray-600">Teams use AI-enabled apps to upload geo-tagged photos, reports, and beneficiary feedback.</p>
+                            </div>
+                            
+                            <div class="text-4xl text-brand-primary font-light hidden md:block">→</div>
+                            <div class="text-4xl text-brand-primary font-light rotate-90 md:hidden">↓</div>
+
+                            <div class="flex-1 bg-brand-primary-light p-6 rounded-lg">
+                                <div class="text-3xl font-bold text-brand-primary mb-2">2</div>
+                                <h4 class="text-lg font-semibold mb-2">AI-Powered Analysis</h4>
+                                <p class="text-sm text-gray-600">Data is analyzed in real-time, tracking progress, fund usage, and outcomes against goals.</p>
+                            </div>
+                            
+                            <div class="text-4xl text-brand-primary font-light hidden md:block">→</div>
+                            <div class="text-4xl text-brand-primary font-light rotate-90 md:hidden">↓</div>
+
+                            <div class="flex-1 bg-brand-primary-light p-6 rounded-lg">
+                                <div class="text-3xl font-bold text-brand-primary mb-2">3</div>
+                                <h4 class="text-lg font-semibold mb-2">Live Donor Dashboards</h4>
+                                <p class="text-sm text-gray-600">Corporate partners see up-to-the-minute evidence of progress, ensuring 100% visibility.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="ai-vols" class="tab-content hidden bg-white p-8 rounded-lg shadow-lg">
+                        <h3 class="text-2xl font-bold text-brand-primary mb-6 text-center">AI-Powered Volunteer Network</h3>
+                        <p class="text-gray-700 mb-8">
+                            Coordinating one of India's largest volunteer networks requires a robust tech backbone. AI helps us mobilize and manage our community effectively and at scale.
+                        </p>
+                        
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center mb-8">
+                            <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                <div class="text-4xl font-bold text-brand-primary">80K+</div>
+                                <div class="text-gray-700 font-medium">Active Volunteers</div>
+                            </div>
+                            <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                <div class="text-4xl font-bold text-brand-primary">39</div>
+                                <div class="text-gray-700 font-medium">Chapters</div>
+                            </div>
+                            <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                <div class="text-4xl font-bold text-brand-primary">10.2M+</div>
+                                <div class="text-gray-700 font-medium">Beneficiaries</div>
+                            </div>
+                            <div class="bg-brand-secondary/50 p-4 rounded-lg">
+                                <div class="text-4xl font-bold text-brand-primary">15</div>
+                                <div class="text-gray-700 font-medium">States</div>
+                            </div>
+                        </div>
+
+                        <h4 class="text-lg font-semibold text-gray-800 mb-3">How AI helps our volunteers:</h4>
+                        <ul class="list-disc list-inside space-y-2 text-gray-700">
+                            <li><strong>Smart Matching:</strong> Algorithms align volunteers' skills and interests with suitable projects.</li>
+                            <li><strong>Automated Logistics:</strong> AI-driven tools manage scheduling, availability, and automated certificate generation.</li>
+                            <li><strong>Engagement & Gamification:</strong> AI tracks contributions and gamifies participation to boost motivation.</li>
+                            <li><strong>Language Access:</strong> AI-backed translation and voice interfaces help in multilingual rural areas.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="impact" class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">Proven Impact & Recognition</h2>
+                <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                    Our data-driven model yields measurable, large-scale impact. This is validated by our public reports, national recognition, and the partners who work with us.
+                </p>
+            </div>
+
+            <div class="flex flex-col lg:flex-row gap-8 items-center">
+                <div class="w-full lg:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Our Scale at a Glance</h3>
+                    <div class="chart-container">
+                        <canvas id="impactChart"></canvas>
+                    </div>
+                    <p class="text-sm text-gray-500 text-center mt-2">Quantitative reach across key metrics.</p>
+                </div>
+                <div class="w-full lg:w-1/2">
+                    <h3 class="text-2xl font-bold text-gray-800 mb-4">Trusted by Partners</h3>
+                    <p class="text-gray-700 mb-6">
+                        Corporates working with Marpu consistently highlight our transparency, tech-savviness, and scalability. Our AI-managed processes, combined with rigorous audits, give companies strong confidence in their CSR spend.
+                    </s>
+                    <div class="space-y-4">
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="text-lg font-semibold text-brand-primary mb-2">High Professional Standards</h4>
+                            <p class="text-gray-600">Partners praise our organised, transparent, and easy-to-follow programmes with clear communication.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="text-lg font-semibold text-brand-primary mb-2">Nationally Recognized</h4>
+                            <p class="text-gray-600">The NGO and its founder have earned national awards, maintaining excellent organisational and volunteer ratings.</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-lg shadow-md">
+                            <h4 class="text-lg font-semibold text-brand-primary mb-2">Efficiency & Low Overheads</h4>
+                            <p class="text-gray-600">AI-enabled systems and grassroots engagement deliver highly efficient programmes with very low reported overheads.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="get-involved" class="bg-white py-20 px-6">
+            <div class="container mx-auto">
+                <div class="text-center mb-12">
+                    <h2 class="text-3xl md:text-4xl font-bold text-brand-primary mb-4">Strategic Corporate Partnerships</h2>
+                    <p class="text-lg text-gray-700 max-w-3xl mx-auto">
+                        We offer corporates a variety of collaboration options to meet diverse CSR goals, making it easy to align business values with social impact. All contributions are tracked through our AI system for full transparency.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
+                    <div class="md:col-span-1 flex flex-col gap-2">
+                        <button class="partner-btn active w-full text-left p-4 rounded-lg transition-all" data-target="partner-volunteering">
+                            Employee Volunteering
+                        </button>
+                        <button class="partner-btn w-full text-left p-4 rounded-lg transition-all" data-target="partner-sponsorship">
+                            Event Sponsorship
+                        </button>
+                        <button class="partner-btn w-full text-left p-4 rounded-lg transition-all" data-target="partner-drives">
+                            Donation Drives
+                        </button>
+                        <button class="partner-btn w-full text-left p-4 rounded-lg transition-all" data-target="partner-marketing">
+                            Cause-Related Marketing
+                        </button>
+                        <button class="partner-btn w-full text-left p-4 rounded-lg transition-all" data-target="partner-adoption">
+                            Project Adoption
+                        </button>
+                        <button class="partner-btn w-full text-left p-4 rounded-lg transition-all" data-target="partner-donations">
+                            Direct Donations
+                        </button>
+                    </div>
+
+                    <div id="partner-tabs-content" class="md:col-span-2 bg-brand-bg p-8 rounded-lg shadow-inner min-h-[300px]">
+                        <div id="partner-volunteering" class="partner-content">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Employee Volunteering</h3>
+                            <p class="text-gray-700 mb-4">Build team spirit with hands-on field projects or virtual activities. We offer both on-ground and remote opportunities.</p>
+                            <ul class="list-disc list-inside text-gray-700">
+                                <li>Tree planting & building school facilities</li>
+                                <li>Digital content creation & online mentorship</li>
+                                <li>Virtual tutoring & audio-book creation</li>
+                            </ul>
+                        </div>
+                        <div id="partner-sponsorship" class="partner-content hidden">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Event Sponsorship</h3>
+                            <p class="text-gray-700">Sponsor Marpu’s community events like marathons and cyclothons. This provides excellent brand visibility while supporting sustainable development.</p>
+                        </div>
+                        <div id="partner-drives" class="partner-content hidden">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Donation Drives</h3>
+                            <p class="text-gray-700">We deploy co-branded donation boxes, both physical and digital, at corporate premises or public venues, making it easy for employees and customers to contribute.</p>
+                        </div>
+                        <div id="partner-marketing" class="partner-content hidden">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Cause-Related Marketing</h3>
+                            <p class="text-gray-700">Integrate Marpu’s causes into your marketing campaigns. This business-meets-compassion approach strengthens brand image while driving funds towards social projects.</p>
+                        </div>
+                        <div id="partner-adoption" class="partner-content hidden">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Project Adoption</h3>
+                            <p class="text-gray-700">Corporates can adopt a specific project, such as an education or health initiative, tailored to their CSR focus. Marpu implements the project across our 15-state network and provides regular AI-powered impact updates.</p>
+                        </div>
+                        <div id="partner-donations" class="partner-content hidden">
+                            <h3 class="text-2xl font-bold text-brand-primary mb-4">Direct Donations</h3>
+                            <p class="text-gray-700">One-off contributions, eligible for tax exemption, can fund Marpu’s sustainability programs. Even general donations are tracked through our AI system so donors see the ripple effects of their generosity.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+<footer class="bg-brand-primary text-white py-12 px-6">
+    <div class="container mx-auto text-center">
+        <h3 class="text-2xl font-bold mb-4">A Mutually Beneficial Partnership</h3>
+        <p class="text-lg text-amber-50 max-w-3xl mx-auto">
+            Marpu Foundation demonstrates how AI can transform CSR into a precise, accountable, and highly effective practice. 
+            For companies seeking a reliable and innovative partner, our technology-driven approach provides measurable results, 
+            strong accountability, and a passionate nationwide network.
+        </p>
+
+        <a href="https://www.marpu.org/" 
+           class="inline-block mt-6 text-white underline font-semibold" 
+           target="_blank">
+            ↗ Marpu Foundation
+        </a>
+    </div>
+</footer>
+
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const chartCtx = document.getElementById('impactChart');
+            if (chartCtx) {
+                new Chart(chartCtx.getContext('2d'), {
+                    type: 'bar',
+                    data: {
+                        labels: ['Beneficiaries', 'Volunteers', 'Chapters', 'States'],
+                        datasets: [{
+                            label: 'Total Reach',
+                            data: [10200000, 80000, 39, 15],
+                            backgroundColor: [
+                                '#0E7490',
+                                '#FDE68A',
+                                '#0E7490',
+                                '#FDE68A'
+                            ],
+                            borderColor: [
+                                '#0E7490',
+                                '#FDE68A',
+                                '#0E7490',
+                                '#FDE68A'
+                            ],
+                            borderWidth: 1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                display: false
+                            },
+                            tooltip: {
+                                callbacks: {
+                                    label: function(context) {
+                                        let label = context.dataset.label || '';
+                                        if (label) {
+                                            label += ': ';
+                                        }
+                                        if (context.parsed.y !== null) {
+                                            label += new Intl.NumberFormat('en-IN').format(context.parsed.y);
+                                        }
+                                        return label;
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                type: 'logarithmic',
+                                ticks: {
+                                    callback: function(value, index, values) {
+                                        if (value === 10000000) return '10M';
+                                        if (value === 1000000) return '1M';
+                                        if (value === 100000) return '100K';
+                                        if (value === 10000) return '10K';
+                                        if (value === 1000) return '1K';
+                                        if (value === 100) return '100';
+                                        if (value === 10) return '10';
+                                        return null;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const targetId = link.getAttribute('href');
+                    const targetElement = document.querySelector(targetId);
+                    if (targetElement) {
+                        window.scrollTo({
+                            top: targetElement.offsetTop - 80,
+                            behavior: 'smooth'
+                        });
+                    }
+                });
+            });
+
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            const tabContents = document.querySelectorAll('#ai-tabs-content .tab-content');
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    tabButtons.forEach(btn => btn.classList.remove('active', 'bg-brand-primary', 'text-white'));
+                    button.classList.add('active', 'bg-brand-primary', 'text-white');
+                    
+                    const target = button.dataset.target;
+                    tabContents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+
+            const partnerButtons = document.querySelectorAll('.partner-btn');
+            const partnerContents = document.querySelectorAll('#partner-tabs-content .partner-content');
+            partnerButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    partnerButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                    
+                    const target = button.dataset.target;
+                    partnerContents.forEach(content => {
+                        if (content.id === target) {
+                            content.classList.remove('hidden');
+                        } else {
+                            content.classList.add('hidden');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script>
+let utterance;
+let isPaused = false;
+
+function toggleVoice() {
+    if (speechSynthesis.paused) {
+        speechSynthesis.resume();
+        isPaused = false;
+        return;
+    }
+
+    if (speechSynthesis.speaking) {
+        speechSynthesis.cancel();
+    }
+
+    // Read only the main content
+    const text = document.getElementById("voice-content").innerText;
+
+    utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = 1;
+    utterance.pitch = 1;
+    utterance.lang = 'en-IN';
+
+    speechSynthesis.speak(utterance);
+}
+
+function pauseVoice() {
+    if (speechSynthesis.speaking && !speechSynthesis.paused) {
+        speechSynthesis.pause();
+        isPaused = true;
+    }
+}
+</script>
+
+
+</body>
+</html>
